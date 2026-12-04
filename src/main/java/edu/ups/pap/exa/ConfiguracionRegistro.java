@@ -4,18 +4,20 @@ import java.util.Set;
 
 public final class ConfiguracionRegistro {
     private static ConfiguracionRegistro instacia;
-    private static final Set<String> dominiosPermitidos = Set.of("ups.edu.ec" , "est.ups.edu.ec");
-    private ConfiguracionRegistro() {}
+    private static final Set<String> dominiosPermitidos = Set.of("ups.edu.ec", "est.ups.edu.ec");
+
+    private ConfiguracionRegistro() {
+    }
 
     public static ConfiguracionRegistro obtenerInstancia() {
-        if ( instacia == null){
+        if (instacia == null) {
             instacia = new ConfiguracionRegistro();
         }
-        return null;
+        return instacia;
     }
 
     public Set<String> dominiosPermitidos() {
-        
+
         return dominiosPermitidos();
     }
 }

@@ -1,10 +1,15 @@
 package edu.ups.pap.exa;
 
+import java.util.Objects;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 public final class RegistroCorreo implements Registro {
-    // private final Registro siguiente;
+    private static final Pattern CORREO_VALIDO = Pattern.compile("^[a-z-9._%+-]+@([^@\\s]+)$");
+    private final Registro siguiente;
 
     public RegistroCorreo(Registro siguiente) {
-        // TODO
+        this.siguiente = Objects.requireNonNull(siguiente);
     }
 
     /**
@@ -17,7 +22,21 @@ public final class RegistroCorreo implements Registro {
      */
     @Override
     public boolean registrar(Solicitud solicitud) {
-        // TODO
+        if (solicitud == null || solicitud.correo() == null || solicitud.correo().isBlank()) {
+
+            return false;
+        }
+
+        Matcher matcher = CORREO_VALIDO.matcher(solicitud.correo());
+        if (!matcher.matches()) {
+            return false;
+        }
+        String dominio = matcher.group(1);
+
+        if (!ConfiguracionRegistro.obtenerInstancia().dominiosPermitidos().contains(dominio)) {
+            return siguiente.registrar(solicitud);
+        }
         return false;
+
     }
 }
