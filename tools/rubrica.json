@@ -1,0 +1,10 @@
+{
+  "escala": 10,
+  "grupos": [
+    {"criterio": "Configuración compartida", "suite": "ConfiguracionTest", "puntos": 2, "casos": ["C01", "C02", "C03", "C04"]},
+    {"criterio": "Composición de etapas", "suite": "RegistroTest", "puntos": 2.5, "casos": ["E01", "E02", "E03", "E04"]},
+    {"criterio": "Notificaciones", "suite": "EventosTest", "puntos": 2.5, "casos": ["O01", "O02", "O03", "O04"]},
+    {"criterio": "Validación del correo", "suite": "CorreosTest", "puntos": 2, "casos": ["R01", "R02", "R03", "R04"]},
+    {"criterio": "Proceso completo", "suite": "IntegracionTest", "puntos": 1, "casos": ["I01", "I02"]}
+  ]
+}

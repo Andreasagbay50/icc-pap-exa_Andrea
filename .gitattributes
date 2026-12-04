@@ -1,0 +1,4 @@
+/gradlew text eol=lf
+/gradlew.bat text eol=crlf
+*.java text eol=lf
+*.csv text eol=lf

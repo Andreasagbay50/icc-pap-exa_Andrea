@@ -1,0 +1,13 @@
+codigo,correo,aceptada
+EX01,ana@ups.edu.ec,true
+EX02,luis_2@est.ups.edu.ec,true
+EX03,maria@GMAIL.COM,false
+EX04,j.pena@UPS.EDU.EC,true
+EX05,carlos@ups.edu.ec.ejemplo,false
+EX06,camila-7@EST.UPS.EDU.EC,true
+EX07,jorge@@ups.edu.ec,false
+EX08,sofia@upsXedu.ec,false
+EX09,,false
+EX10,diana+lab@ups.edu.ec,false
+EX11,-@ups.edu.ec,false
+EX12,9@ups.edu.ec,true

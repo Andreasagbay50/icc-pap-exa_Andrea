@@ -1,0 +1,42 @@
+name: Calificación icc-pap-exa
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Ejecutar JUnit y calcular nota
+        run: python tools/calificar.py
+      - name: Publicar calificación
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f build/evaluacion/calificacion.md ]]; then
+            cat build/evaluacion/calificacion.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Evaluación no concluyente. Revise el registro del trabajo.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Conservar reportes
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: calificacion-${{ github.sha }}
+          path: build/evaluacion/
+          if-no-files-found: ignore
+          retention-days: 14
